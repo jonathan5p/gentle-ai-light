@@ -387,7 +387,7 @@ func runOpenCodeTransportPluginHarness(t *testing.T, modules map[string]string, 
 		t.Fatal(err)
 	}
 	logPath := filepath.Join(root, "relay.log")
-	command := exec.Command(node, "harness.mts")
+	command := exec.Command(node, "--no-warnings", "--experimental-strip-types", "harness.mts")
 	command.Dir = root
 	command.Env = append(os.Environ(), "PATH="+bin+string(os.PathListSeparator)+os.Getenv("PATH"), "GENTLE_AI_RELAY_LOG="+logPath)
 	output, err := command.CombinedOutput()

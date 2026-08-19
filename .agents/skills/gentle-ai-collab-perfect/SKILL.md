@@ -38,11 +38,11 @@ Before recommending any contribution action, inspect the relevant current source
 | `.github/ISSUE_TEMPLATE` | Current issue templates, forms, and routing policy |
 | Discovered GitHub labels | Current label names and availability; do not infer them from this skill |
 | `.github/workflows/pr-check.yml` | Automated gates: `Check Issue Reference`, `Check Issue Has status:approved`, `Check PR Has type:* Label`, `Check PR Cognitive Load` |
-| `skills/branch-pr/SKILL.md` | Branch + PR creation mechanics |
-| `skills/chained-pr/SKILL.md` | Chained vs Stacked PR strategy mechanics |
+| `.agents/skills/branch-pr/SKILL.md` | Branch + PR creation mechanics |
+| `.agents/skills/chained-pr/SKILL.md` | Chained vs Stacked PR strategy mechanics |
 | `internal/assets/skills/issue-creation/SKILL.md` | Canonical issue discovery, drafting, privacy review, and publication authority |
-| `skills/cognitive-doc-design/SKILL.md` | Doc-writing principles |
-| `skills/comment-writer/SKILL.md` | Tone for comment replies |
+| `.agents/skills/cognitive-doc-design/SKILL.md` | Doc-writing principles |
+| `.agents/skills/comment-writer/SKILL.md` | Tone for comment replies |
 
 These files evolve. Re-read them at the start of every contribution.
 
@@ -57,7 +57,7 @@ These files evolve. Re-read them at the start of every contribution.
 5. **No `Co-Authored-By` trailers** on commits. AI attribution is not acceptable in this repo.
 6. **No force-push to `main`.** It is protected.
 7. **PR body checkboxes must reflect API state.** If `gh pr view --json labels` shows `labels: []`, do not check the "type:* added" box — write a `## Pending maintainer actions` section instead.
-8. **PR titles follow `^(type)(\(scope\))?!?: <description>`** with exactly **one scope** (no comma). See `skills/branch-pr/SKILL.md` for the regex.
+8. **PR titles follow `^(type)(\(scope\))?!?: <description>`** with exactly **one scope** (no comma). See `.agents/skills/branch-pr/SKILL.md` for the regex.
 9. **Pre-existing test failures are named honestly.** This repo has pre-existing failures in `pi_codegraph`, `tui/sync`, and similar packages. Acknowledging them with the verification method (e.g. `git stash` baseline) is mandatory. Claiming "all tests pass" without that context is dishonest.
 
 ---
@@ -286,11 +286,11 @@ When in doubt, the right move is more verification, less action.
 - `.github/PULL_REQUEST_TEMPLATE.md` — PR body structure.
 - `.github/ISSUE_TEMPLATE` — current issue templates, forms, and routing policy.
 - `.github/workflows/pr-check.yml` — automated gates.
-- `skills/branch-pr/SKILL.md` — branch + PR creation mechanics in detail.
-- `skills/chained-pr/SKILL.md` — chained vs stacked PR strategy mechanics in detail.
+- `.agents/skills/branch-pr/SKILL.md` — branch + PR creation mechanics in detail.
+- `.agents/skills/chained-pr/SKILL.md` — chained vs stacked PR strategy mechanics in detail.
 - `internal/assets/skills/issue-creation/SKILL.md` — canonical issue-creation authority.
-- `skills/cognitive-doc-design/SKILL.md` — doc-writing principles (low cognitive load).
-- `skills/comment-writer/SKILL.md` — tone and structure for PR comments and issue replies.
-- `skills/work-unit-commits/SKILL.md` — splitting commits for review-friendly PRs.
+- `.agents/skills/cognitive-doc-design/SKILL.md` — doc-writing principles (low cognitive load).
+- `.agents/skills/comment-writer/SKILL.md` — tone and structure for PR comments and issue replies.
+- `.agents/skills/work-unit-commits/SKILL.md` — splitting commits for review-friendly PRs.
 
 GitHub Actions docs for the `action_required` gate used in fork PRs: https://docs.github.com/actions/managing-workflow-runs/approving-workflow-runs-from-public-forks
