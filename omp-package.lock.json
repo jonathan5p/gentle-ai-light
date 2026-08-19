@@ -1,0 +1,21 @@
+{
+  "source": {
+    "package": "gentle-pi",
+    "version": "0.14.0",
+    "integrity": "sha512-azS1EpfRb3UaM9FR3tyxSzZOYs9BA94+d1Lcbit+Qm5aMvl4R7/rWLzHb6BIYv61H/sfxrFwSQCVGO47vfh88A==",
+    "commit": "c6c64bca850b95bdff046ca8450cb07d603bff6f"
+  },
+  "fork": {
+    "upstream": "Gentleman-Programming/gentle-ai",
+    "baseCommit": "a245f260",
+    "branch": "feat/omp-sdd-light"
+  },
+  "upgrade": {
+    "tagPrefix": "omp-v",
+    "install": "omp plugin install github:jonathan5p/gentle-ai-light#<tag>"
+  },
+  "omp": {
+    "minimum": "17.3.7",
+    "tested": "17.3.7"
+  }
+}

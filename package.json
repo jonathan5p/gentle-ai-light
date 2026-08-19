@@ -1,25 +1,33 @@
 {
-  "name": "gentleman-ai-installer",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Gentle-AI — ecosystem, frameworks, and workflows for AI coding agents.",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "name": "@jonathan5p/gentle-ai-light",
+  "version": "0.1.0",
+  "description": "SDD and explicit Judgment Day workflows for Oh My Pi.",
+  "private": false,
+  "type": "commonjs",
+  "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Gentleman-Programming/gentle-ai.git"
+    "url": "git+https://github.com/jonathan5p/gentle-ai-light.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Gentleman-Programming/gentle-ai/issues"
+    "url": "https://github.com/jonathan5p/gentle-ai-light/issues"
   },
-  "homepage": "https://github.com/Gentleman-Programming/gentle-ai#readme"
+  "homepage": "https://github.com/jonathan5p/gentle-ai-light#readme",
+  "keywords": [
+    "oh-my-pi",
+    "sdd"
+  ],
+  "omp": {
+    "extensions": [
+      "./omp-plugin.mjs"
+    ]
+  },
+  "pi": {
+    "extensions": [
+      "./omp-plugin.mjs"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  }
 }

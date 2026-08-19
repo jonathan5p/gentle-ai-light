@@ -435,3 +435,44 @@ This project exists because of the community. See [CONTRIBUTORS.md](CONTRIBUTORS
 <div align="center">
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 </div>
+
+## Oh My Pi plugin
+
+For local development, link this checkout:
+
+```bash
+omp plugin link /home/jonathanroncancio/Documents/personal/gentle-ai-light
+```
+
+For a reproducible install, use an exact release tag:
+
+```bash
+omp plugin install github:jonathan5p/gentle-ai-light#omp-v0.1.0
+```
+
+Before publishing or testing exported plugin assets, check that they are current:
+
+```bash
+node scripts/export-omp-package.mjs --check
+```
+
+After linking or installing, run `/reload-plugins` in OMP or restart OMP. npm/git plugins upgrade by reinstalling an exact tag:
+
+```bash
+omp plugin install github:jonathan5p/gentle-ai-light#<new-tag>
+```
+
+### Vanilla Pi compatibility smoke
+
+The same checkout declares a `package.json#pi` manifest so the SDD and Judgment Day skills can be exercised in vanilla Pi:
+
+```bash
+pi install /home/jonathanroncancio/Documents/personal/gentle-ai-light
+pi list
+```
+
+This first release shares the skills and extension entry across Pi and OMP. The packaged task-agent definitions use OMP's native `task` contract; full Pi phase-agent delegation remains a separate adapter boundary and must not be claimed from this smoke alone.
+
+### Updating the fork
+
+The `upstream` remote tracks `Gentleman-Programming/gentle-ai`. Scheduled CI compares the retained SDD and Judgment Day source surfaces with the base commit recorded in `omp-package.lock.json`. Review those changes manually, keep only receipt-free SDD/Judgment behavior, regenerate with `node scripts/export-omp-package.mjs`, run the focused package tests, then publish a new immutable `omp-v*` tag.

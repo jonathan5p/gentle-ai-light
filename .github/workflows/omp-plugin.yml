@@ -1,0 +1,96 @@
+name: OMP plugin
+
+on:
+  pull_request:
+  push:
+    branches:
+      - feat/omp-sdd-light
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    name: OMP ${{ matrix.omp }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        omp:
+          - "17.3.7"
+          - latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Check selected OMP version
+        run: bunx --bun -p "@oh-my-pi/pi-coding-agent@${{ matrix.omp }}" omp --version
+
+      - name: Link and diagnose plugin
+        env:
+          HOME: ${{ runner.temp }}/omp-home
+        run: |
+          bunx --bun -p "@oh-my-pi/pi-coding-agent@${{ matrix.omp }}" omp plugin link "$GITHUB_WORKSPACE" --json
+          bunx --bun -p "@oh-my-pi/pi-coding-agent@${{ matrix.omp }}" omp plugin doctor --json
+
+      - name: Check exported OMP package
+        run: node scripts/export-omp-package.mjs --check
+
+      - name: Run focused OMP contracts
+        run: go test ./internal/assets -run 'Test(OMP|JudgmentDay)' -count=1
+
+  pi-compatibility:
+    name: Vanilla Pi package smoke
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install vanilla Pi
+        run: npm install --global @earendil-works/pi-coding-agent@0.84.2
+
+      - name: Install and list package
+        env:
+          HOME: ${{ runner.temp }}/pi-home
+        run: |
+          pi install "$GITHUB_WORKSPACE"
+          pi list | tee "$RUNNER_TEMP/pi-packages.txt"
+          grep -F "$GITHUB_WORKSPACE" "$RUNNER_TEMP/pi-packages.txt"
+
+  upstream-drift:
+    name: Upstream SDD and Judgment Day drift
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare retained upstream surfaces
+        run: |
+          git remote add upstream https://github.com/Gentleman-Programming/gentle-ai.git
+          git fetch upstream main
+          base="$(node -p "require('./omp-package.lock.json').fork.baseCommit")"
+          git diff --exit-code "$base"..upstream/main -- \
+            internal/assets/skills/sdd-* \
+            internal/assets/skills/judgment-day \
+            internal/assets/claude/agents/sdd-* \
+            internal/assets/claude/agents/jd-*
